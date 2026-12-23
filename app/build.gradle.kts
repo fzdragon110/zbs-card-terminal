@@ -23,8 +23,6 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-        // Real phones and terminals only; x86 is for emulators and nearly doubles the download.
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         buildConfigField("String", "SQUARE_APPLICATION_ID", "\"$squareApplicationId\"")
     }
 
@@ -32,6 +30,16 @@ android {
         release {
             // Square's SDK does not support ProGuard/R8 shrinking.
             isMinifyEnabled = false
+        }
+    }
+
+    // One APK per processor type, so each stays small. x86 (emulators only) is left out.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a")
+            isUniversalApk = false
         }
     }
 
