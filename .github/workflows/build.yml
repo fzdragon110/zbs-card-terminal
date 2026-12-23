@@ -24,12 +24,13 @@ jobs:
         run: |
           set -o pipefail
           gradle --no-daemon --stacktrace testDebugUnitTest lintRelease assembleRelease 2>&1 | tee build.log
-      - name: Publish unsigned APKs to the builds branch
+      - name: Publish unsigned APK to the builds branch
         run: |
-          mkdir out && cp app/build/outputs/apk/release/*-unsigned.apk out/
+          mkdir out && cp app/build/outputs/apk/release/app-release-unsigned.apk out/app.apk
           echo "${{ github.sha }}" > out/commit.txt
           cd out
-          sha256sum *.apk | tee sha256.txt
+          sha256sum app.apk | tee sha256.txt
+          split -b 90M app.apk app.apk.part- && rm app.apk # GitHub caps files at 100 MB
           git init -q -b builds
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com

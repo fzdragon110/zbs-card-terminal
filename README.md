@@ -28,7 +28,7 @@ Typing in an access token suits a pilot on your own Square account. For other me
 
 ## Builds
 
-Each push to `main` runs unit tests and lint, then builds the release APK and puts it, **unsigned**, on the `builds` branch. It must be signed with the ZBS key before it will install. The signed APK is on the `release` branch. To build locally, use Android Studio with Android SDK 37 and Gradle 9.3.1.
+Each push to `main` runs unit tests and lint, then builds the release APK and puts it, **unsigned**, on the `builds` branch (split into parts, because it is over 100 MB). It must be signed with the ZBS key before it will install. Signed APKs are under Releases. To build locally, use Android Studio with Android SDK 37 and Gradle 9.3.1.
 
 Sandbox testing: run a debug build with a `sandbox-sq0idb-...` application ID to get Square's mock reader.
 
