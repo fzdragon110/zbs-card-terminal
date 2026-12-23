@@ -23,7 +23,7 @@ jobs:
           SQUARE_APPLICATION_ID: ${{ vars.SQUARE_APPLICATION_ID }}
         run: |
           set -o pipefail
-          gradle --no-daemon --stacktrace testReleaseUnitTest lintRelease assembleRelease 2>&1 | tee build.log
+          gradle --no-daemon --stacktrace testDebugUnitTest lintRelease assembleRelease 2>&1 | tee build.log
       - name: Publish results
         if: always()
         run: |
