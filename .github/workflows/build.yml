@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write # publishes the unsigned APK to the "builds" branch
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,9 +24,14 @@ jobs:
         run: |
           set -o pipefail
           gradle --no-daemon --stacktrace testDebugUnitTest lintRelease assembleRelease 2>&1 | tee build.log
-      - uses: actions/upload-artifact@v4
-        with:
-          name: zbs-terminal-unsigned-apk
-          path: app/build/outputs/apk/release/app-release-unsigned.apk
-          if-no-files-found: error
-          compression-level: 0
+      - name: Publish unsigned APK to the builds branch
+        run: |
+          mkdir out && cp app/build/outputs/apk/release/app-release-unsigned.apk out/
+          echo "${{ github.sha }}" > out/commit.txt
+          cd out
+          sha256sum app-release-unsigned.apk | tee sha256.txt
+          git init -q -b builds
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add . && git commit -qm "Unsigned build of ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" builds

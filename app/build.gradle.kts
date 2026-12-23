@@ -35,6 +35,11 @@ android {
         }
     }
 
+    // Compress native libraries inside the APK, for a much smaller download.
+    packaging {
+        jniLibs.useLegacyPackaging = true
+    }
+
     lint {
         textReport = true
         // Raised by a crash notification inside Square's SDK. This app posts no notifications.
