@@ -23,6 +23,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        // Real phones and terminals only; x86 is for emulators and nearly doubles the download.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         buildConfigField("String", "SQUARE_APPLICATION_ID", "\"$squareApplicationId\"")
     }
 

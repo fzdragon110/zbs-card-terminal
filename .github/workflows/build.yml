@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: write # publishes the APK to the "builds" branch
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,18 +24,9 @@ jobs:
         run: |
           set -o pipefail
           gradle --no-daemon --stacktrace testDebugUnitTest lintRelease assembleRelease 2>&1 | tee build.log
-      - name: Publish results
-        if: always()
-        run: |
-          mkdir out
-          cp build.log out/ || true
-          cp app/build/outputs/apk/release/app-release-unsigned.apk out/ || true
-          cp app/build/reports/lint-results-release.txt out/ || true
-          cp "$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)lib/apksigner.jar" out/ || true
-          echo "commit ${{ github.sha }} result ${{ job.status }}" > out/status.txt
-          cd out
-          git init -q -b builds
-          git config user.name github-actions
-          git config user.email github-actions@users.noreply.github.com
-          git add . && git commit -qm "Build of ${{ github.sha }}: ${{ job.status }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" builds
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zbs-terminal-unsigned-apk
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          compression-level: 0
