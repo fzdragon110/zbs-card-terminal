@@ -1,5 +1,6 @@
 package com.zbspos.terminal
 
+import android.app.Activity
 import android.content.Context
 import com.squareup.sdk.mobilepayments.MobilePaymentsSdk
 import com.squareup.sdk.mobilepayments.core.Result.Failure
@@ -49,9 +50,21 @@ object PaymentController {
         if (state != SaleState.Processing) update(SaleState.Idle)
     }
 
-    fun charge(context: Context, minorUnits: Long) {
+    /** Confirms with ZBS that this device is still on, then opens Square's payment screen. */
+    fun charge(activity: Activity, minorUnits: Long) {
         if (state == SaleState.Processing || minorUnits <= 0) return
+        update(SaleState.Processing)
+        Binding.checkIn {
+            when {
+                Binding.state != Binding.State.ACTIVE -> update(notCompleted(Binding.describe(activity)))
+                // The cashier left the app while we were checking; do not charge unattended.
+                activity.isFinishing || activity.isDestroyed -> update(SaleState.Idle)
+                else -> startPayment(activity, minorUnits)
+            }
+        }
+    }
 
+    private fun startPayment(context: Context, minorUnits: Long) {
         val location = MobilePaymentsSdk.authorizationManager().location
         if (location == null) {
             update(notCompleted(context.getString(R.string.error_not_authorized)))
@@ -67,7 +80,6 @@ object PaymentController {
             update(notCompleted(context.getString(R.string.error_storage)))
             return
         }
-        update(SaleState.Processing)
 
         val payment = PaymentParameters.Builder(
             amount = Money(minorUnits, currency),

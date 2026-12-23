@@ -1,3 +1,2 @@
 # Copy the line below into local.properties (Android Studio creates that file).
-# Sandbox IDs start with "sandbox-sq0idb-", production IDs with "sq0idp-".
-SQUARE_APPLICATION_ID=sandbox-sq0idb-...
+SERVER_URL=https://terminal.example.com

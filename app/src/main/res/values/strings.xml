@@ -10,8 +10,16 @@
     <string name="processing">Processing…</string>
     <string name="key_delete">Delete</string>
 
-    <string name="status_no_app_id">Not set up yet. Open Setup.</string>
-    <string name="status_not_connected">Not connected to Square. Open Setup.</string>
+    <string name="binding_no_server">Not set up yet. Open Setup.</string>
+    <string name="binding_connecting">Connecting to ZBS…</string>
+    <string name="binding_waiting">Waiting for ZBS to approve this device. Check number %1$s</string>
+    <string name="binding_active">On at %1$s</string>
+    <string name="binding_disabled">ZBS has turned this device off. Contact ZBS to turn it on.</string>
+    <string name="binding_merchant">This merchant must sign in to Square again. Contact ZBS.</string>
+    <string name="binding_unreachable">Can’t reach ZBS. Check the internet connection.</string>
+    <string name="binding_permissions">Permissions are missing. Open Setup.</string>
+    <string name="binding_square_failed">Square didn’t accept this device: %1$s</string>
+    <string name="binding_restart">Settings changed. Close the app and open it again.</string>
     <string name="tap_ready">Ready for tap</string>
     <string name="tap_connecting">Getting tap ready…</string>
     <string name="tap_unavailable">Tap unavailable. Key-in still works.</string>
@@ -37,7 +45,7 @@
     <string name="try_again">Try again</string>
 
     <string name="error_canceled">The sale was canceled before it finished.</string>
-    <string name="error_not_authorized">This phone isn’t connected to Square. Open Setup and connect it.</string>
+    <string name="error_not_authorized">This phone isn’t connected to Square. Wait a moment and try again.</string>
     <string name="error_location">Turn on Location in Android settings, then try again.</string>
     <string name="error_clock">This phone’s clock is wrong. Turn on automatic date and time, then try again.</string>
     <string name="error_timeout">No card was read in time. Try again.</string>
@@ -56,19 +64,11 @@
     <string name="setup_permissions_needed">Square needs location, phone and nearby-device access to take payments.</string>
     <string name="setup_permissions_ok">All permissions granted.</string>
     <string name="setup_grant">Grant permissions</string>
-    <string name="setup_square">2. Square account</string>
-    <string name="setup_not_connected">Enter the access token and location ID from Square Developer Console.</string>
-    <string name="setup_connected">Connected to %1$s (%2$s).</string>
-    <string name="setup_device_code">Device code: %1$s</string>
-    <string name="setup_enter_app_id">Enter the application ID from Square Developer Console.</string>
-    <string name="setup_app_id">Application ID</string>
-    <string name="setup_save">Save</string>
-    <string name="setup_bad_app_id">That isn’t a Square application ID. Live IDs start with sq0idp-.</string>
-    <string name="setup_token">Access token</string>
-    <string name="setup_location">Location ID</string>
-    <string name="setup_connect">Connect to Square</string>
-    <string name="setup_connecting">Connecting…</string>
-    <string name="setup_fill_both">Enter both the access token and the location ID.</string>
-    <string name="setup_disconnect">Disconnect this phone</string>
+    <string name="setup_device">2. Device approval</string>
+    <string name="setup_code_label">Device code</string>
+    <string name="setup_check_label">Check number</string>
+    <string name="setup_server">ZBS server address</string>
+    <string name="setup_save_server">Connect</string>
+    <string name="setup_bad_server">Enter the address ZBS gave you, such as terminal.example.com.</string>
     <string name="setup_square_settings">Square reader settings</string>
 </resources>

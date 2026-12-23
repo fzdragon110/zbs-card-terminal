@@ -19,8 +19,8 @@ jobs:
           gradle-version: 9.3.1
       - name: Unit tests, lint and release build
         env:
-          # Optional repository variable. If unset, the ID is entered on the device.
-          SQUARE_APPLICATION_ID: ${{ vars.SQUARE_APPLICATION_ID }}
+          # Optional repository variable. If unset, the address is entered on the device.
+          SERVER_URL: ${{ vars.SERVER_URL }}
         run: |
           set -o pipefail
           gradle --no-daemon --stacktrace testDebugUnitTest lintRelease assembleRelease 2>&1 | tee build.log

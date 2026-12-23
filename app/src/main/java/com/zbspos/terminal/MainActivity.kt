@@ -19,11 +19,14 @@ class MainActivity : ComponentActivity() {
     private var entry = AmountEntry()
     private val callbacks = mutableListOf<CallbackReference>()
     private var pendingWarningShown = false
+    private var squareWasRunning = false
+    private val poller = Poller(::render)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         findViewById<View>(R.id.root).padForSystemBars()
+        squareWasRunning = TerminalApp.isConfigured
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         text(R.id.device_code).text = DeviceCode.get(this)
         entry = AmountEntry(savedInstanceState?.getLong(KEY_AMOUNT) ?: 0)
@@ -55,15 +58,21 @@ class MainActivity : ComponentActivity() {
         PaymentController.onChange = ::render
         if (TerminalApp.isConfigured) {
             callbacks += MobilePaymentsSdk.authorizationManager()
-                .setAuthorizationStateChangedCallback { render() }
+                .setAuthorizationStateChangedCallback {
+                    render()
+                    // Square ended the sign-in, usually because the token expired. Get a new one.
+                    if (!it.isAuthorized && Binding.state == Binding.State.ACTIVE) poller.start()
+                }
             callbacks += MobilePaymentsSdk.readerManager().setReaderChangedCallback { render() }
             if (isAuthorized()) Sandbox.showMockReader()
         }
         render()
+        poller.start()
         warnAboutUnfinishedSale()
     }
 
     override fun onPause() {
+        poller.stop()
         callbacks.forEach { it.clear() }
         callbacks.clear()
         super.onPause()
@@ -88,6 +97,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun render() {
+        // Square's SDK attaches to screens created after it starts.
+        if (TerminalApp.isConfigured && !squareWasRunning) return recreate()
         val state = PaymentController.state
         val authorized = isAuthorized()
 
@@ -109,12 +120,12 @@ class MainActivity : ComponentActivity() {
         show(R.id.test_mode, TerminalApp.isConfigured && MobilePaymentsSdk.isSandboxEnvironment())
 
         val (ready, message) = when {
-            !TerminalApp.isConfigured -> false to R.string.status_no_app_id
-            !authorized -> false to R.string.status_not_connected
-            else -> TapToPay.readiness().let { it.ready to it.messageRes }
+            Binding.state != Binding.State.ACTIVE -> false to Binding.describe(this)
+            !authorized -> false to getString(R.string.binding_connecting)
+            else -> TapToPay.readiness().let { it.ready to getString(it.messageRes) }
         }
         text(R.id.status).apply {
-            setText(message)
+            text = message
             setTextColor(getColor(if (ready) R.color.success else R.color.warning))
         }
     }
@@ -188,7 +199,8 @@ class MainActivity : ComponentActivity() {
             .show()
     }
 
-    private fun isAuthorized(): Boolean = TerminalApp.isConfigured &&
+    private fun isAuthorized(): Boolean = Binding.state == Binding.State.ACTIVE &&
+        TerminalApp.isConfigured &&
         MobilePaymentsSdk.authorizationManager().authorizationState.isAuthorized
 
     private fun currency(): String =

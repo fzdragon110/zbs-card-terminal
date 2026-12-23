@@ -8,10 +8,14 @@ val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) file.inputStream().use { load(it) }
 }
-val squareApplicationId: String =
-    localProperties.getProperty("SQUARE_APPLICATION_ID")
-        ?: System.getenv("SQUARE_APPLICATION_ID")
+// Address of the ZBS server, such as https://terminal.example.com. If empty, Setup asks for it.
+val serverUrl: String =
+    localProperties.getProperty("SERVER_URL")
+        ?: System.getenv("SERVER_URL")
         ?: ""
+require(serverUrl.isEmpty() || Regex("https://[a-z0-9.-]+").matches(serverUrl)) {
+    "SERVER_URL must look like https://terminal.example.com, with nothing after it"
+}
 
 android {
     namespace = "com.zbspos.terminal"
@@ -21,11 +25,11 @@ android {
         applicationId = "com.zbspos.terminal"
         minSdk = 28
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0"
         // Real phones and terminals only; x86 is for emulators.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
-        buildConfigField("String", "SQUARE_APPLICATION_ID", "\"$squareApplicationId\"")
+        buildConfigField("String", "SERVER_URL", "\"$serverUrl\"")
     }
 
     buildTypes {
@@ -60,4 +64,5 @@ dependencies {
     implementation("androidx.activity:activity:1.10.1")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303") // Android's own copy is stubbed out in unit tests
 }

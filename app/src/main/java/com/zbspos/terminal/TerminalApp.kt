@@ -8,23 +8,27 @@ class TerminalApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        val saved = prefs(this).getString(KEY_APP_ID, null)
-        start(this, BuildConfig.SQUARE_APPLICATION_ID.ifBlank { saved.orEmpty() })
+        start(this, prefs(this).getString(KEY_APP_ID, null).orEmpty())
+        Binding.start(this)
     }
 
     companion object {
         private const val KEY_APP_ID = "square_application_id"
+        private var runningId = ""
 
         /** True once Square's SDK has been started with an application ID. */
-        var isConfigured = false
-            private set
+        val isConfigured: Boolean get() = runningId.isNotEmpty()
 
-        /** Saves an ID entered in Setup and starts Square. False if it is not a Square app ID. */
+        /**
+         * Starts Square with the application ID the server supplied. False if Square is already
+         * running with a different ID: the new one is saved and applies after a restart.
+         */
         fun configure(app: Application, applicationId: String): Boolean {
-            if (isConfigured || !isValid(applicationId)) return isConfigured
+            if (runningId == applicationId) return true
+            if (!isValid(applicationId)) return false
             prefs(app).edit().putString(KEY_APP_ID, applicationId).commit()
             start(app, applicationId)
-            return isConfigured
+            return runningId == applicationId
         }
 
         fun isValid(applicationId: String): Boolean =
@@ -34,7 +38,7 @@ class TerminalApp : Application() {
             // Square allows only one initialize() call per process.
             if (isConfigured || !isValid(applicationId)) return
             MobilePaymentsSdk.initialize(applicationId, app)
-            isConfigured = true
+            runningId = applicationId
         }
 
         private fun prefs(context: Context) =
