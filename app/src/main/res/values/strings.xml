@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ZBS Terminal</string>
+
+    <string name="test_mode">TEST MODE. No real money moves.</string>
+    <string name="setup">Setup</string>
+    <string name="charge">Charge</string>
+    <string name="charge_amount">Charge %1$s</string>
+    <string name="charge_hint">Tap a card or phone, or key in the card number</string>
+    <string name="processing">Processing…</string>
+    <string name="key_delete">Delete</string>
+
+    <string name="status_no_app_id">Not set up yet. Open Setup.</string>
+    <string name="status_not_connected">Not connected to Square. Open Setup.</string>
+    <string name="tap_ready">Ready for tap</string>
+    <string name="tap_connecting">Getting tap ready…</string>
+    <string name="tap_unavailable">Tap unavailable. Key-in still works.</string>
+    <string name="tap_unsupported">This phone can’t take taps. Key-in still works.</string>
+    <string name="tap_developer_mode">Turn off Developer options to accept taps.</string>
+    <string name="tap_rooted">Tap is blocked on rooted phones.</string>
+    <string name="tap_no_network">No connection to Square. Check the internet.</string>
+    <string name="tap_signature">Square refused the secure connection. Check that this app’s signature is registered.</string>
+    <string name="tap_merchant">This Square account isn’t enabled for card payments.</string>
+
+    <string name="approved">Approved</string>
+    <string name="canceled">Canceled</string>
+    <string name="not_completed">Not completed</string>
+    <string name="card_line">%1$s •••• %2$s, %3$s</string>
+    <string name="entry_contactless">tapped</string>
+    <string name="entry_keyed">keyed in</string>
+    <string name="entry_chip">chip</string>
+    <string name="entry_swiped">swiped</string>
+    <string name="entry_on_file">card on file</string>
+    <string name="reference">Ref %1$s</string>
+    <string name="view_receipt">View receipt</string>
+    <string name="new_sale">New sale</string>
+    <string name="try_again">Try again</string>
+
+    <string name="error_canceled">The sale was canceled before it finished.</string>
+    <string name="error_not_authorized">This phone isn’t connected to Square. Open Setup and connect it.</string>
+    <string name="error_location">Turn on Location in Android settings, then try again.</string>
+    <string name="error_clock">This phone’s clock is wrong. Turn on automatic date and time, then try again.</string>
+    <string name="error_timeout">No card was read in time. Try again.</string>
+    <string name="error_update_app">This app is out of date and must be updated before it can take payments.</string>
+    <string name="error_failed">The payment didn’t go through. Try another card.</string>
+    <string name="error_storage">This phone couldn’t save the sale. Free up storage and try again.</string>
+    <string name="error_check_square">The result is unclear. Look up reference %1$s in Square Dashboard before charging again.</string>
+
+    <string name="unfinished_title">Check the last sale</string>
+    <string name="unfinished_message">The app closed during a %1$s sale, so the card may have been charged. Look up reference %2$s in Square Dashboard before charging again.</string>
+    <string name="unfinished_checked">I’ve checked</string>
+
+    <string name="setup_title">Setup</string>
+    <string name="back">Back</string>
+    <string name="setup_permissions">1. Permissions</string>
+    <string name="setup_permissions_needed">Square needs location, phone and nearby-device access to take payments.</string>
+    <string name="setup_permissions_ok">All permissions granted.</string>
+    <string name="setup_grant">Grant permissions</string>
+    <string name="setup_square">2. Square account</string>
+    <string name="setup_not_connected">Enter the access token and location ID from Square Developer Console.</string>
+    <string name="setup_connected">Connected to %1$s (%2$s).</string>
+    <string name="setup_device_code">Device code: %1$s</string>
+    <string name="setup_enter_app_id">Enter the application ID from Square Developer Console.</string>
+    <string name="setup_app_id">Application ID</string>
+    <string name="setup_save">Save</string>
+    <string name="setup_bad_app_id">That isn’t a Square application ID. Live IDs start with sq0idp-.</string>
+    <string name="setup_token">Access token</string>
+    <string name="setup_location">Location ID</string>
+    <string name="setup_connect">Connect to Square</string>
+    <string name="setup_connecting">Connecting…</string>
+    <string name="setup_fill_both">Enter both the access token and the location ID.</string>
+    <string name="setup_disconnect">Disconnect this phone</string>
+    <string name="setup_square_settings">Square reader settings</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#F4F6F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="pressed">#DDE3EA</color>
+    <color name="ink">#14202E</color>
+    <color name="ink_muted">#55626F</color>
+    <color name="primary">#0B5FD8</color>
+    <color name="primary_pressed">#084AA9</color>
+    <color name="disabled">#C3CCD5</color>
+    <color name="success">#0A7A3D</color>
+    <color name="warning">#8A5200</color>
+    <color name="danger">#B3261E</color>
+    <color name="test_mode">#FFE08A</color>
+</resources>

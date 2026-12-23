@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <Button
+            android:id="@+id/back"
+            style="@style/SecondaryButton"
+            android:layout_width="wrap_content"
+            android:layout_marginStart="-12dp"
+            android:text="@string/back" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/setup_title"
+            android:textColor="@color/ink"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/device_code"
+            style="@style/Body"
+            android:textIsSelectable="true" />
+
+        <TextView style="@style/SectionTitle" android:text="@string/setup_permissions" />
+        <TextView android:id="@+id/permission_status" style="@style/Body" />
+        <Button
+            android:id="@+id/grant_permissions"
+            style="@style/PrimaryButton"
+            android:layout_marginTop="12dp"
+            android:text="@string/setup_grant" />
+
+        <TextView style="@style/SectionTitle" android:text="@string/setup_square" />
+        <TextView android:id="@+id/connection_status" style="@style/Body" />
+
+        <LinearLayout
+            android:id="@+id/app_id_form"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Body"
+                android:layout_marginTop="16dp"
+                android:labelFor="@+id/app_id"
+                android:text="@string/setup_app_id" />
+            <EditText
+                android:id="@+id/app_id"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="textVisiblePassword|textNoSuggestions"
+                android:minHeight="52dp"
+                android:singleLine="true" />
+            <Button
+                android:id="@+id/save_app_id"
+                style="@style/PrimaryButton"
+                android:layout_marginTop="16dp"
+                android:text="@string/setup_save" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/connect_form"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Body"
+                android:layout_marginTop="16dp"
+                android:labelFor="@+id/access_token"
+                android:text="@string/setup_token" />
+            <EditText
+                android:id="@+id/access_token"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="textPassword"
+                android:minHeight="52dp"
+                android:singleLine="true" />
+
+            <TextView
+                style="@style/Body"
+                android:layout_marginTop="12dp"
+                android:labelFor="@+id/location_id"
+                android:text="@string/setup_location" />
+            <EditText
+                android:id="@+id/location_id"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="textCapCharacters|textNoSuggestions"
+                android:minHeight="52dp"
+                android:singleLine="true" />
+
+            <Button
+                android:id="@+id/connect"
+                style="@style/PrimaryButton"
+                android:layout_marginTop="16dp"
+                android:text="@string/setup_connect" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/connected_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <Button android:id="@+id/square_settings" style="@style/PrimaryButton" android:text="@string/setup_square_settings" />
+            <Button
+                android:id="@+id/disconnect"
+                style="@style/SecondaryButton"
+                android:layout_marginTop="8dp"
+                android:text="@string/setup_disconnect"
+                android:textColor="@color/danger" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/setup_message"
+            style="@style/Body"
+            android:layout_marginTop="16dp"
+            android:accessibilityLiveRegion="polite"
+            android:textColor="@color/danger" />
+    </LinearLayout>
+</ScrollView>
