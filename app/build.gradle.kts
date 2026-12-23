@@ -35,6 +35,8 @@ android {
 
     lint {
         textReport = true
+        // Raised by a crash notification inside Square's SDK. This app posts no notifications.
+        disable += "NotificationPermission"
     }
 
     buildFeatures {
