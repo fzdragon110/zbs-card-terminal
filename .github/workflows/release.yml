@@ -7,12 +7,18 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: "2.0"
     steps:
       - uses: actions/checkout@v4
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cat apk.part-* > ZBS-Terminal-2.0.apk
+      - run: |
+          cat apk.part-* > "ZBS-Terminal-$VERSION.apk"
           sha256sum -c sha256.txt
-          gh release create v2.0 ZBS-Terminal-2.0.apk --target main --title "ZBS Terminal 2.0" \
-            --notes "Each device is approved by ZBS through its device code and check number. Installs over 1.0, then needs approval before it can take payments. Not yet tested with a live payment."
+          # Same name in every release, so /releases/latest/download/ZBS-Terminal.apk never changes.
+          cp "ZBS-Terminal-$VERSION.apk" ZBS-Terminal.apk
+          gh release view "v$VERSION" >/dev/null 2>&1 || gh release create "v$VERSION" --target main \
+            --title "ZBS Terminal $VERSION" --notes "ZBS Terminal $VERSION"
+          gh release upload "v$VERSION" "ZBS-Terminal-$VERSION.apk" ZBS-Terminal.apk --clobber
+          gh release edit "v$VERSION" --latest
