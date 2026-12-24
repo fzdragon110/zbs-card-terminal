@@ -1,0 +1,18 @@
+name: Publish signed release
+on:
+  push:
+    branches: [signed]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat apk.part-* > ZBS-Terminal-2.0.apk
+          sha256sum -c sha256.txt
+          gh release create v2.0 ZBS-Terminal-2.0.apk --target main --title "ZBS Terminal 2.0" \
+            --notes "Each device is approved by ZBS through its device code and check number. Installs over 1.0, then needs approval before it can take payments. Not yet tested with a live payment."
