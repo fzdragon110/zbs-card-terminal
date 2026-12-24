@@ -25,7 +25,7 @@ Square Developer Console needs package `com.zbspos.terminal` and the SHA-256 of 
 
 Each push to `main` runs unit tests and lint, then builds the release APK and puts it, **unsigned**, on the `builds` branch (split into parts, because it is over 100 MB). It must be signed with the ZBS key before it will install. Signed APKs are under Releases.
 
-Set the repository variable `SERVER_URL` to build in the ZBS server address. Without it, Setup asks for the address. To build locally, use Android Studio with Android SDK 37 and Gradle 9.3.1.
+GitHub builds include the live ZBS server address; the repository variable `SERVER_URL` overrides it. Local builds without `SERVER_URL` ask for the address in Setup. To build locally, use Android Studio with Android SDK 37 and Gradle 9.3.1.
 
 **Never commit an access token or the signing key to this repository.**
 

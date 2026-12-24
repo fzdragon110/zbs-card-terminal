@@ -19,8 +19,8 @@ jobs:
           gradle-version: 9.3.1
       - name: Unit tests, lint and release build
         env:
-          # Optional repository variable. If unset, the address is entered on the device.
-          SERVER_URL: ${{ vars.SERVER_URL }}
+          # The live ZBS server. A repository variable of the same name overrides it.
+          SERVER_URL: ${{ vars.SERVER_URL || 'https://zbs-terminal.kevin-373.workers.dev' }}
         run: |
           set -o pipefail
           gradle --no-daemon --stacktrace testDebugUnitTest lintRelease assembleRelease 2>&1 | tee build.log
